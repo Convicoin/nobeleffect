@@ -326,7 +326,7 @@ footer{margin-top:64px;text-align:center;font-size:.72rem;letter-spacing:.26em;t
 })();
 </script>
 <style>
-/* emotiewanden: woorden in de blauwe zijvlakken die om de beurt oplichten */
+/* emotiewanden: links wat hem dwarszit, rechts wat haar dwarszit; woorden lichten om de beurt op */
 .walls{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity 1s ease}
 .wall{--w:calc((100vw - 1100px)/2);position:absolute;top:0;width:100vh;height:var(--w);overflow:hidden;padding:8px 26px;display:flex;flex-wrap:wrap;align-content:space-between;justify-content:space-between;align-items:baseline;gap:0 34px}
 #wallL{left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
@@ -343,7 +343,8 @@ header,main{position:relative;z-index:1}
 <div class="walls" aria-hidden="true"><div class="wall" id="wallL"></div><div class="wall" id="wallR"></div></div>
 <script>
 (function(){
-  var WORDS = ('verraad romantiek verlangen jaloezie hoop angst liefde schaamte trots woede spijt heimwee twijfel vertrouwen eenzaamheid passie verdriet vreugde wrok tederheid begeerte afgunst opluchting wanhoop moed schuld verwarring geluk onzekerheid genegenheid haat medelijden bewondering teleurstelling euforie paniek rust onrust gemis hartzeer vergeving wantrouwen verliefdheid afwijzing nostalgie zenuwen blijdschap bitterheid troost ontroering minachting verbazing weemoed lust walging dankbaarheid koppigheid kwetsbaarheid vernedering wraak spanning warmte kilte hunkering berouw opwinding vervoering somberheid nieuwsgierigheid verwondering ergernis frustratie ongeduld rouw trouw ontrouw leugen waarheid afscheid weerzien begrip onbegrip nabijheid afstand overgave verzet aarzeling durf achterdocht bezorgdheid geborgenheid leegte melancholie extase argwaan mededogen onmacht gêne adoratie vlinders kippenvel hartstocht smart tranen heimelijk verlegenheid vertwijfeling ontzag weerzin verbittering lef zwijgen').split(' ');
+  var HIM = 'vernedering|bedrog|Linda|eenzaamheid|trots|schaamte|verlangen|afwijzing|zestien jaar|indruk maken|onzekerheid|hunkering|liefdesverdriet|hartzeer|gemis|verraad|loslaten|hoop|twijfel|schijn|façade|bindingsangst|het verleden|vooroordelen|bewijsdrang|eer|spijt|nostalgie|koppigheid|stilte|gezichtsverlies|onmacht|jaloezie|vergeving|buitenstaander|erbij horen|heimwee|angst|leugen|wantrouwen'.split('|');
+  var HER = 'vooroordeel|geld|wantrouwen|woede|trauma|toneelspel|masker|afstand|cynisme|hardheid|afweer|minachting|kilte|koppigheid|angst|controle|onverschilligheid|bitterheid|eenzaamheid|kwetsbaarheid|schaamte|twijfel|wrok|argwaan|onbegrip|haat|verzet|trots|pijn|het verleden|leegte|onrust|agressie|een muur|overleven|een rol|leugen|het contract|schuldgevoel|overgave|verwarring|gevoel'.split('|');
   var W = document.querySelector('.walls'), L = document.getElementById('wallL'), R = document.getElementById('wallR');
   var SIZES = [3.4,4.2,5,5.8,6.6], spans = [], timer = 0;
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -363,8 +364,7 @@ header,main{position:relative;z-index:1}
     }
   }
   function build(){
-    var all = shuffle(WORDS.slice()), half = Math.ceil(all.length/2);
-    fill(L, all.slice(0, half)); fill(R, all.slice(half));
+    fill(L, shuffle(HIM.slice())); fill(R, shuffle(HER.slice()));
     spans = Array.prototype.slice.call(document.querySelectorAll('.wall span'));
   }
   var SEQ = [2,3,4,1], step = 0;
