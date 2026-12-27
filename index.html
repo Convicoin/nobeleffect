@@ -25,6 +25,36 @@ h2{text-wrap:balance}
 </style>
 </head>
 <body>
+<!-- scroll cue: tells visitors there is more below the poster -->
+<style>
+.scrollcue{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin:0;padding:64px 0 22px;border:0;cursor:pointer;color:var(--cream);font:500 11px/1 var(--body);letter-spacing:.32em;text-transform:uppercase;background:linear-gradient(to top,rgba(5,15,38,.94),rgba(5,15,38,.55) 45%,rgba(5,15,38,0));transition:opacity .5s ease,visibility .5s ease;-webkit-tap-highlight-color:transparent}
+.scrollcue span{padding-left:.32em}
+.scrollcue svg{display:block;width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:cue 1.8s ease-in-out infinite}
+.scrollcue:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
+.scrollcue.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
+</style>
+<button class="scrollcue" type="button" aria-label="Scroll naar beneden">
+  <span>Scroll</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/></svg>
+</button>
+<script>
+(function(){
+  var cue=document.querySelector('.scrollcue'); if(!cue) return;
+  function update(){
+    var noScroll=document.documentElement.scrollHeight<=window.innerHeight+80;
+    cue.classList.toggle('is-hidden',noScroll||window.scrollY>60);
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('load',update);
+  update();
+  cue.addEventListener('click',function(){
+    window.scrollTo({top:Math.round(window.innerHeight*.85),behavior:'smooth'});
+  });
+})();
+</script>
+
 
 <style>
 .hero{position:relative;max-width:1100px;margin:0 auto;overflow:hidden}
