@@ -327,14 +327,16 @@ footer{margin-top:64px;text-align:center;font-size:.72rem;letter-spacing:.26em;t
 </script>
 <style>
 /* emotiewanden: woorden in de blauwe zijvlakken die om de beurt oplichten */
-.walls{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:space-between}
-.wall{--w:calc((100vw - 1100px)/2);width:var(--w);height:100%;overflow:hidden;padding:22px 18px;display:flex;flex-wrap:wrap;align-content:space-between;justify-content:space-between;align-items:baseline;gap:10px 14px}
-.wall span{white-space:nowrap;line-height:1.15;color:rgba(143,155,184,.11);transition:color 1.5s ease,text-shadow 1.5s ease}
-.wall .u{font-family:var(--body);font-weight:600;text-transform:uppercase;letter-spacing:.2em}
+.walls{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity 1s ease}
+.wall{--w:calc((100vw - 1100px)/2);position:absolute;top:0;width:100vh;height:var(--w);overflow:hidden;padding:8px 26px;display:flex;flex-wrap:wrap;align-content:space-between;justify-content:space-between;align-items:baseline;gap:0 34px}
+#wallL{left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#wallR{right:0;transform-origin:100% 0;transform:rotate(-90deg) translateY(-100%)}
+.wall span{white-space:nowrap;line-height:1.05;color:rgba(143,155,184,.11);transition:color 1.5s ease,text-shadow 1.5s ease}
+.wall .u{font-family:var(--body);font-weight:600;text-transform:uppercase;letter-spacing:.12em}
 .wall .i{font-family:var(--display);font-style:italic}
 .wall .s{font-family:var(--script)}
-.wall span.on{color:var(--gold);text-shadow:0 0 14px rgba(232,192,106,.75),0 0 38px rgba(232,192,106,.35)}
-.wall span.on.c{color:var(--cream);text-shadow:0 0 14px rgba(246,236,217,.7),0 0 38px rgba(246,236,217,.3)}
+.wall span.on{color:var(--gold);text-shadow:0 0 22px rgba(232,192,106,.7),0 0 70px rgba(232,192,106,.35)}
+.wall span.on.c{color:var(--cream);text-shadow:0 0 22px rgba(246,236,217,.65),0 0 70px rgba(246,236,217,.3)}
 header,main{position:relative;z-index:1}
 @media (max-width:1300px){.walls{display:none}}
 </style>
@@ -342,22 +344,22 @@ header,main{position:relative;z-index:1}
 <script>
 (function(){
   var WORDS = ('verraad romantiek verlangen jaloezie hoop angst liefde schaamte trots woede spijt heimwee twijfel vertrouwen eenzaamheid passie verdriet vreugde wrok tederheid begeerte afgunst opluchting wanhoop moed schuld verwarring geluk onzekerheid genegenheid haat medelijden bewondering teleurstelling euforie paniek rust onrust gemis hartzeer vergeving wantrouwen verliefdheid afwijzing nostalgie zenuwen blijdschap bitterheid troost ontroering minachting verbazing weemoed lust walging dankbaarheid koppigheid kwetsbaarheid vernedering wraak spanning warmte kilte hunkering berouw opwinding vervoering somberheid nieuwsgierigheid verwondering ergernis frustratie ongeduld rouw trouw ontrouw leugen waarheid afscheid weerzien begrip onbegrip nabijheid afstand overgave verzet aarzeling durf achterdocht bezorgdheid geborgenheid leegte melancholie extase argwaan mededogen onmacht gêne adoratie vlinders kippenvel hartstocht smart tranen heimelijk verlegenheid vertwijfeling ontzag weerzin verbittering lef zwijgen').split(' ');
-  var L = document.getElementById('wallL'), R = document.getElementById('wallR');
-  var SIZES = [.62,.7,.78,.9,1.05,1.25,1.5], spans = [], timer = 0;
+  var W = document.querySelector('.walls'), L = document.getElementById('wallL'), R = document.getElementById('wallR');
+  var SIZES = [3.4,4.2,5,5.8,6.6], spans = [], timer = 0;
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function fill(wall, list){
     wall.textContent = '';
-    if (wall.clientWidth < 90) return;
-    for (var i=0; i<400; i++){
+    if (wall.clientHeight < 90) return;
+    for (var i=0, miss=0; i<400; i++){
       var s = document.createElement('span'), r = Math.random(), size = SIZES[Math.floor(Math.random()*SIZES.length)];
       s.textContent = list[i % list.length];
       s.className = r < .5 ? 'u' : r < .9 ? 'i' : 's';
       if (s.className === 'u') size *= .72; else if (s.className === 's') size *= 1.25;
-      s.style.fontSize = size.toFixed(2) + 'rem';
+      s.style.fontSize = 'min(' + size.toFixed(2) + 'rem, calc(var(--w) * .5))';
       if (Math.random() < .3) s.classList.add('c');
       wall.appendChild(s);
-      if (wall.scrollHeight > wall.clientHeight || s.offsetWidth > wall.clientWidth - 36){ wall.removeChild(s); if (wall.scrollHeight > wall.clientHeight - 4 && i > 20) break; }
+      if (wall.scrollHeight > wall.clientHeight || s.offsetWidth > wall.clientWidth - 52){ wall.removeChild(s); if (++miss > 40) break; } else miss = 0;
     }
   }
   function build(){
@@ -368,6 +370,7 @@ header,main{position:relative;z-index:1}
   var SEQ = [2,3,4,1], step = 0;
   function tick(){
     if (!spans.length) return;
+    if (step >= SEQ.length && step % 7 === 0){ step++; W.style.opacity = 0; setTimeout(function(){ build(); W.style.opacity = 1; }, 1050); return; }
     var n = step < SEQ.length ? SEQ[step] : 1 + Math.floor(Math.random()*5); step++;
     var pool = spans.filter(function(s){ return !s.classList.contains('on'); });
     spans.forEach(function(s){ s.classList.remove('on'); });
